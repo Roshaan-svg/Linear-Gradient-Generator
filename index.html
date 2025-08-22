@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Background Gradient Generator</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Times New Roman', Times, serif;
+    }
+
+    body {
+      width: 100%;
+      min-height: 100vh;
+      background-image: linear-gradient(
+        to right top,
+        #051937,
+        #004d7a,
+        #008793,
+        #00bf72,
+        #a8eb12
+      );
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .MainSection {
+      text-align: center;
+      width: 100%;
+      max-width: 600px;
+    }
+
+    .Btn {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .MainSection button {
+      font-size: 14px;
+      padding: 10px 20px;
+      border-radius: 20px;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+      transition: all 0.3s ease;
+    }
+
+    .MainSection button:hover {
+      transform: scale(1.05);
+    }
+
+    #MyButton {
+      background-color: #051937;
+    }
+
+    #MyButton2 {
+      background-color: yellowgreen;
+    }
+
+    .MainSection h2 {
+      font-size: 18px;
+      padding: 30px 0 20px;
+      color: #fff;
+    }
+
+    .CopyCode {
+      padding: 15px;
+      border-left: 5px solid white;
+      background-color: #004d7a;
+      border-radius: 8px;
+      color: #fff;
+      word-wrap: break-word;
+      font-size: 14px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .MainSection h2 {
+        font-size: 16px;
+      }
+      .MainSection button {
+        font-size: 13px;
+        padding: 8px 16px;
+      }
+      .CopyCode {
+        font-size: 13px;
+        padding: 12px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .Btn {
+        flex-direction: column;
+        gap: 15px;
+      }
+      .MainSection h2 {
+        font-size: 15px;
+      }
+      .CopyCode {
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="MainSection">
+    <div class="Btn">
+      <button id="MyButton">#051937</button>
+      <button id="MyButton2">#008793</button>
+    </div>
+    <h2>Click here to Copy your code</h2>
+    <div class="CopyCode">Background-image: linear-gradient(to right,<br> rgb(92, 145, 299), rgb(152, 63, 198))</div>
+  </section>
+
+  <script>
+    let Btn1 = document.getElementById("MyButton")
+    let Btn2 = document.getElementById("MyButton2")
+    let CopyDiv = document.querySelector(".CopyCode")
+    let Rgb1 = "#004773";
+    let Rgb2 = "#54d542";
+
+    const HexValues = () => {
+      let MyHexValues = "0123456789abcdef";
+      let colors = "#";
+      for (let i = 0; i < 6; i++) {
+        colors += MyHexValues[Math.floor(Math.random() * 16)];
+      }
+      return colors;
+    };
+
+    const handlebutton1 = () => {
+      Rgb1 = HexValues();
+      Btn1.innerText = Rgb1;
+      document.body.style.backgroundImage = `linear-gradient(to right, ${Rgb1}, ${Rgb2})`
+      CopyDiv.innerHTML = `Background-image: linear-gradient(to right,<br> ${Rgb1}, ${Rgb2})`
+    }
+
+    const handlebutton2 = () => {
+      Rgb2 = HexValues();
+      Btn2.innerText = Rgb2;
+      document.body.style.backgroundImage = `linear-gradient(to right, ${Rgb1}, ${Rgb2})`
+      CopyDiv.innerHTML = `Background-image: linear-gradient(to right,<br> ${Rgb1}, ${Rgb2})`
+    }
+
+    Btn1.addEventListener("click", handlebutton1)
+    Btn2.addEventListener("click", handlebutton2)
+    CopyDiv.addEventListener("click", () => {
+    navigator.clipboard.writeText(CopyDiv.innerText);
+    alert("Code copied to clipboard!");
+    });
+  </script>
+</body>
+</html>
